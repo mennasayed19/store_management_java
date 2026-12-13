@@ -265,16 +265,28 @@ void main() {
             return failing;
 
 }
-         void displayStudentRecord(int index) {
+           void displayStudentRecord(int index) {
 
             System.out.println("\n===== Student Record =====");
 
             System.out.println("Name: " + names[index]);
             System.out.println("Grade: " + grades[index]);
+            System.out.println("Letter: " +
+                   getLetterGrade(index));
 //
-//            System.out.println("Letter: " +
-//                    getLetterGrade(grades[index]));
-//
-//            System.out.println("Performance: " +
-//                    getPerformanceLevel(grades[index]));
+          System.out.println("Performance: " +
+                   getPerformanceLevel(index));
+        }
+
+        void displayClassReport() {
+            System.out.println("\n==================== CLASS REPORT ====================");
+
+            System.out.printf("%-25s %-15s %-10s%n", "Student Name", "Grade", "Letter");
+            System.out.println("======================================================");
+
+            for (int i = 0; i < studentCount; i++) {
+                System.out.printf("%-25s %-15.2f %-10s%n", names[i], grades[i], getLetterGrade(i));
+            }
+
+            System.out.println("======================================================");
         }
